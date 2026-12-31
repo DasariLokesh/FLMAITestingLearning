@@ -5,9 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.ie.InternetExplorerDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 
 public class BaseTest {
@@ -15,13 +14,14 @@ public class BaseTest {
 	WebDriver driver;
 	
 	@Parameters("browser")
-	@BeforeMethod(alwaysRun = true) // alwaysRun ensures setup runs even when filtering groups
+	@BeforeClass(alwaysRun = true)
 	public void setUp(String browser) {
 	    if(browser.equalsIgnoreCase("chrome")) {
  	
 	    	ChromeOptions options = new ChromeOptions();
 	    	options.addArguments("--incognito");
 	    	driver = new ChromeDriver(options);
+			driver.manage().window().maximize();
 	    	
 	    }
 	    else if(browser.equalsIgnoreCase("firefox")) driver = new FirefoxDriver();
@@ -30,21 +30,7 @@ public class BaseTest {
 	    driver.get("https://www.saucedemo.com/");
 	}
 	
-private WebDriver getDriver() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-//	@BeforeMethod
-//	public void setUp() {
-//	
-//	driver = new ChromeDriver();
-//	driver.manage().window().maximize();
-//	driver.get("https://www.saucedemo.com/");
-//	
-//	}
-
-	@AfterMethod
+	@AfterClass(alwaysRun = true)
 	public void tearDown() {
 		if (driver != null) {
 			driver.quit();

@@ -5,19 +5,19 @@
     <!-- 1. Chrome Smoke Execution -->
     <test name="Smoke-Chrome">
         <parameter name="browser" value="chrome" />
-        <groups>
+        <!-- <groups>
             <run>
                 <include name="smoke" />
             </run>
-        </groups>
+        </groups> -->
         <classes>
       <class name="tests.BaseTest"/>
-      <class name="tests.LoginTest"/>
+      <class name="tests.TestDemo"/>
         </classes>
     </test>
 
     <!-- 2. Firefox Smoke Execution -->
-    <test name="Smoke-Firefox">
+    <!-- <test name="Smoke-Firefox">
         <parameter name="browser" value="firefox" />
         <groups>
             <run>
@@ -25,23 +25,11 @@
             </run>
         </groups>
         <classes>
-      <class name="tests.BaseTest"/>
-      <class name="tests.LoginTest"/>
-        </classes>
-    </test>
-    
+            <class name="tests.BaseTest"/>
+            <class name="tests.LoginTest"/>
+            <class name="tests.ItemAddCartAndPayment"/>
 
-   <!-- 3. IE Smoke Execution -->
-    <test name="Smoke-IE">
-        <parameter name="browser" value="ie" />
-        <groups>
-            <run>
-                <include name="smoke" />
-            </run>
-        </groups>
-        <classes>
-      <class name="tests.BaseTest"/>
-      <class name="tests.LoginTest"/>
         </classes>
-    </test>
+    </test> -->
+    
 </suite>
